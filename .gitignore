@@ -1,68 +1,36 @@
-# Prerequisites
-*.d
+# Python : fichiers compilés et caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+# Environnements Python locaux
+.venv/
+venv/
+env/
 
-# Precompiled Headers
-*.gch
-*.pch
+# Fichiers de construction et distributions à joindre aux versions publiées
+build/
+dist/
+*.spec
+*.egg-info/
 
-# Linker files
-*.ilk
+# Archives de travail et anciens essais conservés localement
+Archives-nettoyage-*/
+Publication-GitHub/
 
-# Debugger Files
-*.pdb
+# Réglages personnels et secrets
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
 
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# Build directories
-[Bb]uild/
-[Bb]uild-*/
-cmake-build-*/
-
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
-
-# Temporary files
-*.tmp
+# Fichiers propres au système
+.DS_Store
+Thumbs.db
+Desktop.ini
 *.log
-*.bak
-*.swp
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/

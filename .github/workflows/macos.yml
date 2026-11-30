@@ -1,0 +1,65 @@
+name: Construire Photo Decay pour macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, codex/macos-build]
+    paths:
+      - "main.py"
+      - "build_windows.py"
+      - "build_macos.py"
+      - "requirements.txt"
+      - "photo_decay/**"
+      - "tests/**"
+      - ".github/workflows/macos.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS ${{ matrix.architecture }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            architecture: arm64
+          - runner: macos-15-intel
+            architecture: x86_64
+    steps:
+      - name: Récupérer les sources
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Préparer Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Installer les outils de construction
+        run: python -m pip install -r requirements.txt "pyinstaller>=6.12"
+      - name: Vérifier les effets et la reprise
+        run: python -m unittest discover -s tests -v
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - name: Vérifier le démarrage et la fermeture Qt
+        run: python main.py --verification-demarrage
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - name: Construire et vérifier le paquet natif
+        run: python build_macos.py
+      - name: Conserver les fichiers macOS
+        uses: actions/upload-artifact@v7
+        with:
+          name: Photo-Decay-macOS-${{ matrix.architecture }}
+          path: |
+            dist/Photo-Decay-*-macOS-${{ matrix.architecture }}.zip
+            dist/Photo-Decay-*-macOS-${{ matrix.architecture }}-Sources.zip
+            dist/Photo-Decay-*-macOS-${{ matrix.architecture }}.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
