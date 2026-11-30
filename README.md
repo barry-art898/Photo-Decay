@@ -2,6 +2,10 @@
 
 Photo Decay transforme une image en photographie abîmée, en papier qui se déchire ou en pellicule rayée. La simulation, l’affichage et les exports se font entièrement sur votre ordinateur, sans compte, connexion réseau ni télémétrie.
 
+## À propos du projet
+
+Photo Decay a été réalisé par des étudiants du **Master 1 Création numérique à Rennes**, dans le cadre d’un workshop sur l’IA et la découverte des outils. L’application a été développée avec **Codex**, l’assistant de programmation d’OpenAI.
+
 Le code de Photo Decay est distribué sous licence GNU GPL version 3 ; son texte figure dans `LICENSE`. Les dépendances conservent leurs propres licences, jointes dans les paquets autonomes. Les sources correspondantes accompagnent les constructions. Les photographies chargées et les images exportées restent celles de leurs utilisateurs.
 
 ## Lancement de la version Windows 1.0.1
